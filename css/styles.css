@@ -211,7 +211,9 @@ footer,
     margin-top: 30px;
     border-radius: 6px;
     text-align: center;
-} footer h3,
+}
+
+footer h3,
 .seccion-personal h3 {
     color: #FFFFFF;
 }
@@ -239,9 +241,11 @@ footer a {
 
     .tarjeta {
         max-width: 100%;
-    }.tarjeta iframe {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    display: block;
-}
+    }
+
+    .tarjeta iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        display: block;
+    }
 }
