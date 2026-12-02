@@ -12,69 +12,81 @@
     <div class="bloque-marfil">
         <header>
             <h1>Ganaderías y Plazas de Toros</h1>
-            <p>Explora la historia de las divisas míticas del campo bravo y los catedrales del toreo en el mundo.</p>
+            <p>Explora la historia de las divisas míticas del campo bravo y las catedrales del toreo en el mundo.</p>
         </header>
 
         <nav aria-label="Navegación principal">
             <a href="../index.html">Inicio</a>
-            <a href="ganaderias.html">Ganaderías y Plazas</a>
+            <a href="ganaderias.html" aria-current="page">Ganaderías y Plazas</a>
             <a href="contacto.html">Contacto</a>
         </nav>
     </div>
 
-    <main> <!---------------------------------- SECCIÓN DE GANADERÍAS Y ENCASTES -------------------->
+    <main>
+        <!-- =====================================================================
+             PARTE DE ARRIBA: CATÁLOGO INTERACTIVO RÁPIDO (F01 - F04)
+             Función: Buscar, filtrar por categoría y guardar en el cartel.
+             ===================================================================== -->
+        <section class="bloque-marfil" id="zona-interactiva">
+            <h2>Catálogo Interactivo del Campo Bravo</h2>
+            <p>Explora las ganaderías y plazas, filtra por categoría o guárdalas en tu cartel favorito.</p>
+            <button type="button" id="btn-modo-nocturno">Modo nocturno</button>
+
+            <div class="controles-catalogo">
+                <label for="buscador-catalogo">Buscar:</label>
+                <input type="search" id="buscador-catalogo" placeholder="Ej. Miura, Sevilla, Albaserrada...">
+
+                <div role="group" aria-label="Filtrar por categoría">
+                    <button type="button" class="btn-filtro" data-categoria="Todas">Todas</button>
+                    <button type="button" class="btn-filtro" data-categoria="Ganadería">Ganaderías</button>
+                    <button type="button" class="btn-filtro" data-categoria="Plaza">Plazas</button>
+                </div>
+            </div>
+
+            <p id="mensaje-vacio" hidden>No se encontraron elementos que coincidan con la búsqueda o el filtro.</p>
+
+            <div id="catalogo-dinamico" class="contenedor-tarjetas"></div>
+
+            <aside id="mi-coleccion">
+                <h3>Mi Cartel / Colección (<span id="contador-coleccion">0</span>)</h3>
+                <ul id="lista-coleccion"></ul>
+                <button type="button" id="btn-limpiar-coleccion">Vaciar colección</button>
+            </aside>
+        </section>
+
+        <!-- =====================================================================
+             PARTE DE ABAJO - BLOQUE 1: HISTORIA DE LAS GANADERÍAS Y ENCASTES
+             ===================================================================== -->
         <section class="bloque-negro">
-            <h2 id="ganaderias">Ganaderías más conocidas</h2>
-            <p>Una ganadería de toros de lidia es una explotación dedicada a la crianza y selección de estos animales.
-                Estos ejemplares crecen en régimen de semillibertad en la dehesa, un ecosistema único y sostenible donde
-                disponen de grandes extensiones de terreno para alimentarse de manera natural durante varios años antes
-                de llegar al ruedo.</p>
+            <h2 id="ganaderias">Historia y memoria de las ganaderías</h2>
+            <p>Una ganadería de toros de lidia es una explotación dedicada a la crianza y selección de estos animales. Estos ejemplares crecen en régimen de semilibertad en la dehesa, un ecosistema único y sostenible donde disponen de grandes extensiones de terreno para alimentarse de manera natural durante varios años antes de llegar al ruedo.</p>
 
             <article>
-                <h2>Miura (La leyenda)</h2>
-                <img src="../img/MiuraHierro.png" alt="Hierro de Miura" width="150"><br>
-                <img src="../img/toromiura.jfif" alt="Toro de Miura colorado" width="300">
-                <p>Es una de las ganaderías más antiguas y conocidas de España. Fue fundada en 1842 y sus toros son
-                    conocidos
-                    por su gran presencia y sus características particulares. Los toros de esta ganadería están
-                    definidos por
-                    una morfología espectacularmente grande que impone mucho respeto, teniendo ejemplares que llegan a
-                    pesar
-                    más de 650 kilos. El peligro de estos animales radica en su enorme sentido y memoria.</p>
+                <h3>Miura · Raíz histórica y peso de la leyenda</h3>
+                <img src="../img/MiuraHierro.png" alt="Hierro de Miura" width="150">
+                <p>Su historia se remonta a 1842 y está estrechamente ligada a la evolución del toro de lidia en Andalucía. A lo largo de generaciones, el hierro de la A con la barra ha forjado una identidad propia marcada por ejemplares de gran morfología y tardes de máxima exigencia, donde el sentido y la memoria del animal resultan decisivos.</p>
             </article>
 
             <article>
-                <h2>Victorino Martín</h2>
-                <img src="../img/victorinoHierro.png" alt="Hierro de Victorino Martín" width="150"><br>
-                <img src="../img/torovictorino.jpg" alt="Toro cárdeno de Victorino Martín" width="350">
-                <p>Es una ganadería muy reconocida por sus toros y por su importancia en la historia de la tauromaquia
-                    española.
-                    Este tipo de toro es un animal compacto, mucho más bajo y de finas líneas, pero dotado de una enorme
-                    fiereza
-                    y capacidad para humillar con fijeza y emoción.</p>
+                <h3>Victorino Martín · Trayectoria en el campo y en las grandes ferias</h3>
+                <img src="../img/victorinoHierro.png" alt="Hierro de Victorino Martín" width="150">
+                <p>Consolidada como una de las divisas más singulares de la tauromaquia española, su evolución ha estado vinculada a la selección cuidadosa de una línea genética con personalidad inconfundible, capaz de humillar con fijeza y emoción.</p>
             </article>
 
             <article>
-                <h2>Juan Pedro Domecq</h2>
-                <img src="../img/domecqhierro.png" alt="Hierro de Juan Pedro Domecq" width="150"><br>
-                <img src="../img/torodomecq.jfif" alt="Toro en la plaza" width="300">
-                <p>El referente del "toro artista". Su morfología está seleccionada minuciosamente para favorecer la
-                    máxima
-                    plasticidad en la embestida y la compenetración con el torero. Destaca por su clase y nobleza.</p>
+                <h3>Juan Pedro Domecq · Evolución y huella en la cabaña brava</h3>
+                <img src="../img/domecqhierro.png" alt="Hierro de Juan Pedro Domecq" width="150">
+                <p>Referente del «toro artista», su morfología está seleccionada minuciosamente para favorecer la plasticidad en la embestida y la compenetración con el torero, convirtiéndose en una de las líneas más influyentes de la cabaña brava actual.</p>
             </article>
 
             <article>
-                <h2>Fuente Ymbro</h2>
-                <img src="../img/fuentehierro.jfif" alt="Hierro de Fuente Ymbro" width="250"><br>
-                <img src="../img/torofuente.jfif" alt="Toro negro de Fuente Ymbro" width="300">
-                <p>Fundada por Ricardo Gallardo. Su sello es la casta, la movilidad vibrante y la transmisión. Exigen a
-                    los
-                    toreros una colocación perfecta y firmeza.</p>
+                <h3>Fuente Ymbro · Crecimiento y consolidación</h3>
+                <img src="../img/fuentehierro.jfif" alt="Hierro de Fuente Ymbro" width="250">
+                <p>Fundada por Ricardo Gallardo, ha logrado consolidarse en las principales ferias gracias a la regularidad de su camada y a un estilo de embestida vibrante y con transmisión que exige firmeza en los tres tercios.</p>
             </article>
 
-            <h2>Tipos de encaste</h2>
-            <p>Un encaste es una línea genética dentro del ganado bravo que comparte determinados orígenes y
-                características físicas.</p>
+            <h3>Tipos de encaste</h3>
+            <p>Un encaste es una línea genética dentro del ganado bravo que comparte determinados orígenes y características físicas.</p>
 
             <table>
                 <thead>
@@ -104,47 +116,58 @@
             </table>
         </section>
 
-        <!------------------ PLAZAS DE TOROS EN TARJETAS ------------------------>
+        <!-- =====================================================================
+             PARTE DE ABAJO - BLOQUE 2: HISTORIA DE LAS PLAZAS DE TOROS
+             ===================================================================== -->
         <section class="bloque-verde">
-            <h2 id="plazas">Principales plazas de toros del mundo</h2>
+            <h2 id="plazas">Historia de las plazas de toros</h2>
+            <p>Cada plaza forma parte de la memoria urbana y cultural de su ciudad: su inauguración, su estilo arquitectónico y las tardes que han quedado en el recuerdo explican por qué estos recintos son tan significativos.</p>
+
             <div class="contenedor-tarjetas">
-                <figure class="tarjeta">
-                    <img src="../img/plaza1.jfif" alt="Plaza de Toros de Las Ventas">
-                    <figcaption><strong>Las Ventas</strong> (Madrid, España)</figcaption>
-                </figure>
-                <figure class="tarjeta">
-                    <img src="../img/plaza2.jpg" alt="Plaza de Toros de la Real Maestranza">
-                    <figcaption><strong>Real Maestranza</strong> (Sevilla, España)</figcaption>
-                </figure>
-                <figure class="tarjeta">
-                    <img src="../img/plaza3.jfif" alt="Plaza de Toros de Ronda">
-                    <figcaption><strong>Plaza de Ronda</strong> (Ronda, España)</figcaption>
-                </figure>
-                <figure class="tarjeta">
-                    <img src="../img/plaza4.jfif" alt="Plaza de Toros México">
-                    <figcaption><strong>Plaza México</strong> (Ciudad de México)</figcaption>
-                </figure>
-                <figure class="tarjeta">
-                    <img src="../img/plaza6.jpg" alt="Plaza de Toros de Acho">
-                    <figcaption><strong>Plaza de Acho</strong> (Lima, Perú)</figcaption>
-                </figure>
+                <article class="tarjeta">
+                    <h3>Las Ventas (Madrid)</h3>
+                    <p>Inaugurada en los años treinta, su arquitectura neomudéjar y su dimensión monumental la convirtieron en el gran escenario de referencia de la temporada y en un escaparate donde cada detalle de la lidia se mide con lupa.</p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Real Maestranza (Sevilla)</h3>
+                    <p>Construida por etapas a lo largo de los siglos XVIII y XIX, combina elegancia barroca y clasicismo. Su fisonomía singular y el vínculo de la ciudad con su feria le dan un carácter histórico muy reconocible.</p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Plaza de Ronda (Ronda)</h3>
+                    <p>Uno de los cosos más antiguos y representativos de España, vinculado al origen de la tauromaquia a pie y a una tradición arquitectónica sobria en piedra que dialoga con el entorno de la Serranía.</p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Plaza México (Ciudad de México)</h3>
+                    <p>Inaugurada en 1946, destaca por su gran capacidad y por ser el gran referente taurino de la capital mexicana, escenario de celebraciones y tardes memorables en América.</p>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Plaza de Acho (Lima)</h3>
+                    <p>Con más de dos siglos y medio de historia desde su apertura en el siglo XVIII, es un testimonio clave de la tradición taurina en el Perú y uno de los recintos históricos más antiguos del continente.</p>
+                </article>
             </div>
-        </section>  
-        <section class="bloque-verde">  <!------------------------ SECCIÓN DE VIDEOSS-------------------->
+        </section>
+
+        <!-- =====================================================================
+             PARTE DE ABAJO - BLOQUE 3: CONTENIDO AUDIOVISUAL
+             ===================================================================== -->
+        <section class="bloque-verde">
             <h2 id="videos">Videos Destacados</h2>
-            <p>Aqui puedes ver a los que considero los mejores toreros actualmente </p>
+            <p>Aquí puedes ver a algunos de los toreros más destacados de la actualidad.</p>
             <div class="contenedor-tarjetas">
                 <figure class="tarjeta">
                     <video controls width="600">
                         <source src="../videos/rocarey.mp4" type="video/mp4">
-                        
                     </video>
-                    <figcaption><strong>Roca rey (Acho - Lima)</strong></figcaption>
+                    <figcaption><strong>Roca Rey (Acho - Lima)</strong></figcaption>
                 </figure>
+
                 <figure class="tarjeta">
                     <video controls width="600">
                         <source src="../videos/morante.mp4" type="video/mp4">
-                        
                     </video>
                     <figcaption><strong>Morante de la Puebla (España)</strong></figcaption>
                 </figure>
@@ -155,6 +178,8 @@
     <footer class="seccion-personal">
         <p>&copy; 2026 El mundo del toro de lidia. Todos los derechos reservados.</p>
     </footer>
+
+    <script src="../js/app.js"></script>
 </body>
 
 </html>

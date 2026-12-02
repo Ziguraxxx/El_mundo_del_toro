@@ -1,0 +1,6 @@
+# Registro de prompts e iteraciones — P03
+
+1. **Catálogo dinámico y diferenciación de propiedades (F01):** Se definió el array `catalogoTaurino` distinguiendo `encaste` en las ganaderías frente a `estiloPlaza` en las plazas, renderizando las tarjetas con `createElement` y `appendChild`.
+2. **Separación de la zona interactiva y bloques inferiores en `pages/ganaderias.html`:** Se organizó la página dejando arriba `#zona-interactiva` (buscador, filtros, catálogo y colección) y abajo los contenidos históricos y de profundidad sin duplicidades, conservando los vídeos locales en `#videos`.
+3. **Búsqueda, filtros y colección persistente (F02 y F03):** Se conectaron el buscador y los botones de categoría sin recargar la página, junto con la colección guardada en `localStorage` (contador, quitar elemento y vaciar colección).
+4. **Modo nocturno y corrección de contraste en `css/styles.css` (F04):** Se añadió el botón `#btn-modo-nocturno` con persistencia en `localStorage`, se corrigió el selector universal (`* { box-sizing: border-box; }`) y se ajustaron los colores de títulos, tabla, botones y campos de búsqueda en `body.modo-nocturno`.
