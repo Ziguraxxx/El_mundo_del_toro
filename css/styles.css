@@ -329,3 +329,155 @@ body.modo-nocturno input[type="search"] {
     border-radius: 4px;
     padding: 6px 10px;
 }
+/* ==========================================================================
+   MEJORA DE BOTONES Y CONTROLES (MODO CLARO Y MODO NOCTURNO)
+   ========================================================================== */
+
+/* Botón de modo nocturno / claro en cabecera */
+#btn-modo-nocturno {
+    background-color: #1A1A1A;
+    color: #F5F0EB;
+    border: 2px solid #d1822d;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+}
+
+#btn-modo-nocturno:hover {
+    background-color: #d1822d;
+    color: #1A1A1A;
+    transform: translateY(-1px);
+}
+
+/* Controles del catálogo (buscador + botones de filtro) */
+.controles-catalogo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.controles-catalogo input[type="search"] {
+    padding: 8px 12px;
+    border: 1px solid #BBBBBB;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    min-width: 240px;
+}
+
+.controles-catalogo input[type="search"]:focus {
+    border-color: #d1822d;
+    outline: none;
+}
+
+.controles-catalogo [role="group"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Botones de filtro (Todas, Ganaderías, Plazas) */
+.btn-filtro {
+    background-color: #FFFFFF;
+    color: #1A1A1A;
+    border: 1px solid #1A1A1A;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-filtro:hover {
+    background-color: #e8dfd5;
+    border-color: #d1822d;
+}
+
+.btn-filtro.activo {
+    background-color: #d1822d;
+    color: #1A1A1A;
+    border-color: #d1822d;
+}
+
+/* Botones de guardar/quitar en tarjetas y colección */
+.tarjeta button,
+#mi-coleccion button {
+    background-color: #1A1A1A;
+    color: #F5F0EB;
+    border: 1px solid #1A1A1A;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.tarjeta button:hover,
+#mi-coleccion button:hover {
+    background-color: #d1822d;
+    color: #1A1A1A;
+    border-color: #d1822d;
+}
+
+#lista-coleccion {
+    padding-left: 20px;
+}
+
+#lista-coleccion li {
+    margin-bottom: 8px;
+}
+
+#lista-coleccion button {
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    margin-left: 8px;
+    margin-top: 0;
+}
+
+/* Ajustes de contraste en modo nocturno */
+body.modo-nocturno #btn-modo-nocturno {
+    background-color: #d1822d;
+    color: #141414;
+    border-color: #d1822d;
+}
+
+body.modo-nocturno #btn-modo-nocturno:hover {
+    background-color: #F5F0EB;
+    color: #141414;
+    border-color: #F5F0EB;
+}
+
+body.modo-nocturno .btn-filtro {
+    background-color: #2b2b2b;
+    color: #F5F0EB;
+    border-color: #d1822d;
+}
+
+body.modo-nocturno .btn-filtro:hover {
+    background-color: #3a3a3a;
+}
+
+body.modo-nocturno .btn-filtro.activo {
+    background-color: #d1822d;
+    color: #141414;
+}
+
+body.modo-nocturno .tarjeta button,
+body.modo-nocturno #mi-coleccion button {
+    background-color: #2b2b2b;
+    color: #F5F0EB;
+    border-color: #d1822d;
+}
+
+body.modo-nocturno .tarjeta button:hover,
+body.modo-nocturno #mi-coleccion button:hover {
+    background-color: #d1822d;
+    color: #141414;
+}
